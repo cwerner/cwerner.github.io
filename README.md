@@ -7,7 +7,11 @@ A one-page site: an animated line scene, five short stories, no libraries and no
 | `index.html` | All texts, links and small drawings |
 | `research.html` | The longer research page with key papers, mainly for people who search for them |
 | `style.css` | Layout and colours |
-| `main.js` | The scene. `PACE` and `MESH` at the top set pen speed and landscape brightness |
+| `main.js` | Settings and start. `PACE` and `MESH` set pen speed and landscape brightness |
+| `stories.js` | Topics, details, menu, mouse, touch and keyboard |
+| `scene.js` | The animation. `STEPS` at the top sets how it simplifies on slow devices |
+| `drawings.js` | The line drawings and the order of the topics |
+| `tools.js` | Small helpers |
 | `fonts/` | The Jost typeface, served from here so that no visitor data goes to Google |
 | `robots.txt`, `sitemap.xml` | Notes for search engines |
 | `share.png` | Preview picture when someone shares the link |
@@ -46,5 +50,7 @@ Links to pages of the old site stop working after the move.
 
 - **Words and links:** edit them in `index.html`.
 - **Show or hide a topic:** remove or add the word `hidden` in its `<section>` tag in `index.html`. The scene and the menu adjust by themselves. Projects is hidden for now. Hidden texts can still be read in the page source.
+- **Add a detail (a longer text inside a topic):** put an `<article class="detail" id="my-detail">` before the closing `</section>` of the topic, then link to it from a drawing with `<a href="#my-detail">`. The comment above `<main>` in `index.html` has a template. The arrow, the way back and the scrolling come by themselves, and `/#my-detail` opens it directly.
+- **Colour of a topic:** change `--ink` in its `<section>` tag. The drawing and the menu follow.
 - **A link to one topic:** add its name to the address, for example `/#research`.
-- **Keyboard:** left and right arrows switch topics, Escape closes.
+- **Keyboard:** left and right arrows switch topics, Escape goes back from a detail, then closes.

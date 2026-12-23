@@ -21,6 +21,11 @@
 <link rel="apple-touch-icon" href="touch-icon.png?v=2">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="stories.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="drawings.js">
+<link rel="modulepreload" href="tools.js">
 <!-- Tells search engines which Christian Werner this is -->
 <script type="application/ld+json">
 {
@@ -76,6 +81,19 @@
 
 <!-- To show or hide a topic, remove or add the word "hidden" in its <section> tag. The scene and the menu follow. -->
 <!-- The texts. Edit words, notes and links here; each .art path is one small line drawing on a 96 x 96 grid. -->
+<!--
+  To add a detail (a longer text inside a topic):
+  1. Put this before the closing </section> of the topic. The id must be unique; it is also the address, like /#my-detail
+       <article class="detail" id="my-detail">
+         <h3>Title</h3>
+         <p class="where">Place, years</p>
+         <p>Text, as many paragraphs as you like.</p>
+         <h4>Subsection</h4>
+         <ul><li><a href="https://...">A link</a> <small>Note</small></li></ul>
+       </article>
+  2. Link to it from anywhere in a topic: <p><a href="#my-detail">Words of the drawing</a><small>Note</small></p>
+  The arrow, the way back and the scrolling come by themselves.
+-->
 <main>
   <section class="story" id="work" style="--ink: rgb(255,78,160)">
     <header>
@@ -179,14 +197,14 @@
 </main>
 
 <nav aria-label="Topics">
-  <a href="#work" style="--ink: rgb(255,78,160)">Work</a>
-  <a href="#research" style="--ink: rgb(255,112,84)">Research</a>
-  <a href="#projects" style="--ink: rgb(178,108,255)">Projects</a>
-  <a href="#personal" style="--ink: rgb(70,238,205)">Personal</a>
-  <a href="#contact" style="--ink: rgb(255,190,72)">Contact</a>
+  <a href="#work">Work</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects</a>
+  <a href="#personal">Personal</a>
+  <a href="#contact">Contact</a>
 </nav>
 <!-- Puts the email address together in the browser, so simple spam bots do not find it in the page -->
 <script>{ const a = document.getElementById('mail'), to = ['hello', 'christianwerner.net'].join(String.fromCharCode(64)); a.href = 'mail' + 'to:' + to; a.firstChild.textContent = to; }</script>
-<script src="main.js"></script>
+<script type="module" src="main.js"></script>
 </body>
 </html>
