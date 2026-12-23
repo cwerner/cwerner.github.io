@@ -144,7 +144,7 @@ class Scene {
     const sp = this.sp, panel = this.panels[this.state.shown], lead = panel.querySelector('.lead'), beats = panel.querySelectorAll('.beat'), links = panel.querySelector('.links'), wait = lead ? .5 : 0;
     const show = (e, v) => { if (e) { e.style.opacity = v.toFixed(3); e.style.transform = v < 1 ? `translateY(${((1 - v) * 10).toFixed(1)}px)` : 'none'; } };
     show(panel.querySelector('h2'), ease((sp - .4) / .6)); show(lead, ease((sp - .8) / .7));
-    beats.forEach((e, j) => { const v = ease((sp - 1.1 - wait - j * .85) / 1.1), [halo, ink, glint] = e.querySelectorAll('.art path'), z = (this.t * .16 + j * .3) % 1.3; for (const p of [halo, ink]) { p.setAttribute('stroke-dasharray', `${v.toFixed(4)} 2`); p.style.visibility = v > 0 ? 'visible' : 'hidden'; } glint.setAttribute('stroke-dasharray', `0 ${z.toFixed(4)} .05 2`); glint.style.visibility = v === 1 && !this.still ? 'visible' : 'hidden'; show(e.querySelector('p'), ease((sp - 1.5 - wait - j * .85) / .6)); });
+    beats.forEach((e, j) => { const v = ease((sp - 1.1 - wait - j * .85) / 1.1), [halo, ink, glint] = e.querySelectorAll('.art path'), z = (this.t * .16 + j * .3) % 1.3; for (const p of [halo, ink]) { p.setAttribute('stroke-dasharray', `${v.toFixed(4)} 2`); p.style.visibility = v > 0 ? 'inherit' : 'hidden'; } glint.setAttribute('stroke-dasharray', '.05 2'); glint.setAttribute('stroke-dashoffset', (-z).toFixed(4)); glint.style.visibility = v === 1 && !this.still ? 'inherit' : 'hidden'; show(e.querySelector('p'), ease((sp - 1.5 - wait - j * .85) / .6)); });
     show(links, ease((sp - 1.45 - wait - beats.length * .85) / .6));
   }
   // glow: shrink the picture step by step, then add every blurry copy back on top
